@@ -1,19 +1,27 @@
+#include "Package.h"
+#include "ListaDubla.h"
 #include <stdio.h>
-#include "HashTable.h"
-#include "Echipa.h"
+#include <stdlib.h>
+#include <string.h>
 
 int main() {
-	HashTable ht = initHashTable(47);
 
-	loadData("echipe.csv", ht);
+	List* lista = malloc(sizeof(List));
+	lista->head = NULL;
+	lista->tail = NULL;
 
-	printHashTable(ht);
+	int x = loadData("date.csv", lista);
+	printf("\n%d\n\n", x);
 
-	printf("\n\n===================\n");
+	printList(lista);
 
-	searchByKey(ht, "Germany");
-	searchByGroup(&ht, 'E');
+	printf("\n\n=============================\n\n");
 
+	int y = countByName(lista, "Vlad Iancu");
+	printf("\n%d\n", y);
 
+	stergeRezolvate(lista);
+
+	printList(lista);
 	return 0;
 }
